@@ -1,0 +1,519 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* ===== Slide deck — tema Pinterest (minimalista) ===== */
+:root {
+  /* Fundo bege "papel"; cartões, linhas e cinza de texto são tons quentes derivados dele */
+  --slide-bg: #f6f1e9;
+  --slide-fg: #111111;
+  /* Mesmo vermelho de public/pinterest.png; o "soft" é ele a 8% sobre o fundo bege */
+  --slide-red: #bd081c;
+  --slide-red-soft: #f1ded9;
+  --slide-muted: #6f6a63;
+  --slide-soft: #ece4d8;
+  --slide-line: #e2d8c8;
+  --slide-amber: #c27c00;
+}
+
+.slide-content {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  position: relative;
+  font-family: "Inter", system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  background: var(--slide-bg);
+  color: var(--slide-fg);
+
+  --slide-title-lg: 140px;
+  --slide-title: 84px;
+  --slide-subtitle: 48px;
+  --slide-body-lg: 38px;
+  --slide-body: 30px;
+  --slide-caption: 24px;
+  --slide-kicker: 22px;
+  --slide-chrome: 20px;
+}
+
+.slide-display {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 700;
+}
+.slide-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cartão no estilo "pin": cinza claro, cantos bem arredondados, sem borda */
+.slide-pin {
+  background: var(--slide-soft);
+  border-radius: 32px;
+}
+.slide-pin-outline {
+  border: 2px solid var(--slide-line);
+  border-radius: 32px;
+}
+
+/* Pílula no estilo dos botões do Pinterest */
+.slide-chip {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 16px 26px;
+  border-radius: 999px;
+  background: var(--slide-soft);
+  color: var(--slide-fg);
+  white-space: nowrap;
+}
+.slide-chip-red {
+  background: var(--slide-red);
+  color: #ffffff;
+}
+
+.slide-title-lg {
+  font-size: var(--slide-title-lg);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+.slide-title {
+  font-size: var(--slide-title);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.slide-subtitle {
+  font-size: var(--slide-subtitle);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.slide-body-lg {
+  font-size: var(--slide-body-lg);
+  line-height: 1.25;
+}
+.slide-body {
+  font-size: var(--slide-body);
+  line-height: 1.35;
+}
+.slide-caption {
+  font-size: var(--slide-caption);
+  line-height: 1.3;
+}
+
+@media print {
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+
+  /* Sem isso o navegador descarta cores de fundo (cartões, pontos) ao imprimir */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body,
+  #root {
+    width: 1920px;
+    min-height: auto;
+    margin: 0;
+    background: var(--slide-bg) !important;
+    overflow: visible !important;
+  }
+
+  .print-deck {
+    width: 1920px;
+    background: var(--slide-bg);
+  }
+
+  .print-slide-wrapper {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-slide-wrapper:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-slide-wrapper .slide-content {
+    transform: none !important;
+  }
+
+  button,
+  [class*="pointer-events"] {
+    display: none !important;
+  }
+}
+.slide-kicker {
+  font-size: var(--slide-kicker);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.slide-chrome,
+.slide-footer,
+.slide-page {
+  font-size: var(--slide-chrome);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+/* Tabelas dos slides */
+.slide-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.slide-table th {
+  font-size: var(--slide-caption);
+  font-weight: 600;
+  color: var(--slide-muted);
+  text-align: left;
+  padding: 0 28px 20px;
+}
+.slide-table td {
+  font-size: var(--slide-body);
+  padding: 22px 28px;
+  border-top: 2px solid var(--slide-line);
+  vertical-align: top;
+}
+.slide-table tr.is-hl td {
+  background: var(--slide-red-soft);
+  border-top-color: transparent;
+}
+.slide-table tr.is-hl td:first-child {
+  border-radius: 24px 0 0 24px;
+}
+.slide-table tr.is-hl td:last-child {
+  border-radius: 0 24px 24px 0;
+}
+.slide-table tr.is-hl + tr td {
+  border-top-color: transparent;
+}
+
+/* ===== Transição entre slides =====
+   Tipo e duração vêm de TRANSITION em src/routes/slides.$index.tsx (data-slide-transition e
+   --slide-transition-ms no <html>); data-slide-dir diz se avançou ou voltou. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--slide-transition-ms, 450ms);
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* o cronômetro não se move nem pisca durante a troca */
+::view-transition-old(slide-timer) {
+  display: none;
+}
+::view-transition-new(slide-timer) {
+  animation: none;
+}
+
+html[data-slide-transition="slide"][data-slide-dir="forward"]::view-transition-old(slide) {
+  animation-name: slide-out-left;
+}
+html[data-slide-transition="slide"][data-slide-dir="forward"]::view-transition-new(slide) {
+  animation-name: slide-in-right;
+}
+html[data-slide-transition="slide"][data-slide-dir="back"]::view-transition-old(slide) {
+  animation-name: slide-out-right;
+}
+html[data-slide-transition="slide"][data-slide-dir="back"]::view-transition-new(slide) {
+  animation-name: slide-in-left;
+}
+@keyframes slide-out-left {
+  to {
+    transform: translateX(-12%);
+    opacity: 0;
+  }
+}
+@keyframes slide-out-right {
+  to {
+    transform: translateX(12%);
+    opacity: 0;
+  }
+}
+@keyframes slide-in-right {
+  from {
+    transform: translateX(12%);
+    opacity: 0;
+  }
+}
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-12%);
+    opacity: 0;
+  }
+}
+
+/* ===== Cronômetro: tempo extra pegando fogo ===== */
+/* A caixa do botão tem sempre a largura do "mm:ss", com o mesmo peso de fonte em todas as fases;
+   o "-" fica colado à esquerda e a chama à direita, fora da caixa, para nada se mexer. */
+.timer {
+  position: relative;
+}
+.timer-sign {
+  position: absolute;
+  right: 100%;
+  top: 0;
+}
+
+/* Número com as cores do fogo subindo */
+.timer-fire .timer-sign,
+.timer-fire .timer-digits {
+  background-image: linear-gradient(
+    to top,
+    var(--slide-red) 0%,
+    #ff4d00 30%,
+    #ffb000 50%,
+    #ff4d00 70%,
+    var(--slide-red) 100%
+  );
+  background-size: 100% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 3px rgba(255, 77, 0, 0.55));
+  animation:
+    timer-fire-rise 1.4s linear infinite,
+    timer-fire-glow 0.9s ease-in-out infinite alternate;
+}
+
+/* Chama: três línguas em gota (vermelha, laranja, amarela) tremulando em ritmos diferentes.
+   --heat (0 → 1) vem do componente e faz a chama crescer até o limite do tempo extra. */
+.timer-flame {
+  position: absolute;
+  left: calc(100% + 8px);
+  bottom: 0;
+  width: 18px;
+  height: 24px;
+  transform: scale(calc(0.8 + var(--heat, 0) * 0.6));
+  transform-origin: 50% 100%;
+}
+.timer-flame > span {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  /* gota com a ponta para cima; a rotação fica aqui para valer mesmo sem animação */
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(-45deg);
+  transform-origin: 50% 50%;
+  animation: timer-flame-flicker 0.5s ease-in-out infinite alternate;
+}
+.timer-flame > span:nth-child(1) {
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  background: radial-gradient(circle at 60% 40%, #ff4d00, var(--slide-red) 70%);
+  filter: blur(0.4px) drop-shadow(0 0 4px rgba(255, 77, 0, 0.7));
+}
+.timer-flame > span:nth-child(2) {
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  background: radial-gradient(circle at 60% 40%, #ffb000, #ff4d00 75%);
+  animation-duration: 0.37s;
+  animation-delay: -0.15s;
+}
+.timer-flame > span:nth-child(3) {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  background: #fff1a8;
+  animation-duration: 0.29s;
+  animation-delay: -0.07s;
+}
+
+@keyframes timer-flame-flicker {
+  0% {
+    transform: rotate(-45deg) scale(1, 1);
+  }
+  50% {
+    transform: rotate(-40deg) scale(1.08, 0.94) translate(0.5px, -0.5px);
+  }
+  100% {
+    transform: rotate(-50deg) scale(0.94, 1.1) translate(-0.5px, -1px);
+  }
+}
+@keyframes timer-fire-rise {
+  from {
+    background-position: 0% 100%;
+  }
+  to {
+    background-position: 0% 0%;
+  }
+}
+@keyframes timer-fire-glow {
+  from {
+    filter: drop-shadow(0 0 2px rgba(255, 77, 0, 0.4));
+  }
+  to {
+    filter: drop-shadow(0 0 6px rgba(255, 140, 0, 0.75));
+  }
+}
+
+/* Limite do tempo extra estourado: parado e piscando */
+.timer-over {
+  color: var(--slide-red);
+  animation: timer-over-blink 1s steps(2, jump-none) infinite;
+}
+@keyframes timer-over-blink {
+  to {
+    opacity: 0.25;
+  }
+}
+
+/* Só vale com TIMER.respectReducedMotion = true (classe timer-respect-motion) */
+@media (prefers-reduced-motion: reduce) {
+  .timer-respect-motion .timer-sign,
+  .timer-respect-motion .timer-digits,
+  .timer-respect-motion .timer-flame > span,
+  .timer-over.timer-respect-motion {
+    animation: none;
+  }
+}

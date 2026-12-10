@@ -64,7 +64,7 @@ export default function Relacionados({ index, total }: SlideProps) {
                 lineHeight: 1.25,
               }}
             >
-              “Não seriam usadas sem alterações.”
+              No nosso caso, a geração veio a partir de comentários
             </div>
           </div>
 

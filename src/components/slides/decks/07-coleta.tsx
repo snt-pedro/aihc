@@ -41,7 +41,7 @@ const people: {
     nome: "Pedro",
     plataforma: "Android · emulador",
     icon: Bot,
-    texto: "Delegou a execução ao NIEL, um agente que ele desenvolveu",
+    texto: "Delegou a execução ao NIEL, um agente próprio",
     ferramenta: "NIEL · Claude Opus 5.5",
   },
 ];

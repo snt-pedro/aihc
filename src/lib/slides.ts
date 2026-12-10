@@ -35,7 +35,7 @@ export const slides = [
     Component: Foco,
     presenter: "Jardel",
     notes:
-      "Avaliar dá trabalho: teste de usabilidade e avaliação heurística pedem tempo e análise (Barbosa & Silva). LLMs ajudam, mas podem gerar conteúdo plausível e incorreto (Ji et al.), e isso pode entrar na avaliação como fato. Usamos IA nas três etapas e, em cada uma, olhamos o que ela fez bem, onde errou e o que só a equipe resolveu. O Pinterest é o caso; o processo é o assunto.",
+      "Avaliar dá trabalho: teste de usabilidade e avaliação heurística pedem tempo e análise (Barbosa & Silva). LLMs ajudam, mas podem gerar conteúdo plausível e incorreto (Ji et al.), e isso pode entrar na avaliação como fato. Usamos IA nas três etapas: planejamento, coleta e análise. O Pinterest é o caso; o processo é o assunto.",
   },
   {
     title: "Trabalhos relacionados",
@@ -63,14 +63,14 @@ export const slides = [
     Component: Planejamento,
     presenter: "Julio",
     notes:
-      "A IA classificou os 30 comentários e acertou na escolha dos problemas: toda tarefa gerou rupturas para pelo menos 3 dos 4. Mas os caminhos esperados nem sempre existiam. T3: o roteiro mandava tocar em 'Ajustar feed inicial'; no aparelho, a opção se chama 'Refinar suas recomendações'. T4: tocar na foto não escondia os botões ('nada aconteceu'). T6: as métricas só aparecem em conta comercial, e todos esbarraram nisso. Preencher a ferramenta, o prompt e o que o squad mudou no roteiro.",
+      "A IA classificou os 30 comentários e acertou na escolha dos problemas: toda tarefa gerou rupturas para pelo menos 3 dos 4. Mas os caminhos esperados nem sempre existiam. T3: o roteiro mandava tocar em 'Ajustar feed inicial'; no aparelho, a opção se chama 'Refinar suas recomendações'. T4: tocar na foto não escondia os botões ('nada aconteceu'). T6: as métricas só aparecem em conta comercial, e todos esbarraram nisso.",
   },
   {
     title: "Etapa 2: coleta",
     Component: Coleta,
     presenter: "Pedro",
     notes:
-      "Cada avaliador escolheu como usar a IA. Avelino executou as seis tarefas na Web sem IA na navegação e só depois usou o Gemini para organizar e redigir os registros de rupturas a partir do PDF do roteiro. Julio executou no app Android, registrando cada passo numa planilha, e depois usou o Claude Sonnet 5.5 (versão web) para padronizar a escrita do passo a passo. Jardel executou na Web usando o Gemini como guia: a cada passo enviava capturas de tela e relatava o que aconteceu, e a IA ajudava a identificar rupturas e sugeria uma classificação preliminar. Pedro delegou a execução ao NIEL, agente que ele desenvolveu (próximo slide).",
+      "Cada avaliador escolheu como usar a IA. Avelino executou as seis tarefas na Web sem IA na navegação e só depois usou o Gemini para organizar e redigir os registros de rupturas a partir do PDF do roteiro. Julio executou no app Android, registrando cada passo numa planilha, e depois usou o Claude Sonnet 5.5 (versão web) para padronizar a escrita do passo a passo. Jardel executou na Web usando o Gemini como guia: a cada passo enviava capturas de tela e relatava o que aconteceu, e a IA ajudava a identificar rupturas e sugeria uma classificação preliminar. Pedro delegou a execução ao NIEL, um agente próprio (próximo slide).",
   },
   {
     title: "Coleta com o agente NIEL",
@@ -105,7 +105,7 @@ export const slides = [
     Component: GanhosLimites,
     presenter: "Avelino",
     notes:
-      "Ganhos: tarefas com critérios verificáveis e relatórios comparáveis; na coleta, mais rupturas, evidência em vídeo e problemas de acessibilidade. Limites: a IA descreveu a interface que imaginava, e o custo foi para a execução; o agente só vê o que a interface expõe (o rótulo de anúncio não está na árvore, e ele não vê um zoom que volta sozinho); uma execução não esgota os problemas. Riscos: confundir falha da IA com problema da interface e confiar na classificação; a IA não reduziu o efeito do avaliador, e a severidade média do Avelino (3,1) ficou bem acima das demais. Só as pessoas viram o rótulo discreto dos anúncios e os modais na Web, separaram falhas da IA e explicaram diferenças entre plataformas.",
+      "Ganhos: tarefas com critérios verificáveis e relatórios comparáveis; na coleta, mais rupturas, evidência em vídeo e problemas de acessibilidade. Limites: no roteiro, a IA descreveu a interface que imaginava, e o custo foi para a execução; o agente só vê o que a interface expõe (o rótulo de anúncio não está na árvore, e ele não vê um zoom que volta sozinho); uma execução não esgota os problemas. Riscos: confundir falha da IA com problema da interface e confiar na classificação; a IA não reduziu o efeito do avaliador, e a severidade média do Avelino (3,1) ficou bem acima das demais. Só as pessoas viram o rótulo discreto dos anúncios e os modais na Web, separaram falhas da IA e explicaram diferenças entre plataformas.",
   },
   {
     title: "Recomendações",
@@ -119,7 +119,7 @@ export const slides = [
     Component: Conclusao,
     presenter: "Jardel",
     notes:
-      "No planejamento, a IA escolheu bem os problemas, mas descreveu caminhos que não existiam. Na coleta e na análise, acelerou e ampliou a cobertura, mas teve pontos cegos, misturou falhas próprias com problemas reais e não deixou a classificação mais consistente. Por isso ela funcionou melhor como mais um avaliador, revisado por pessoas. Próximos passos: repetir com usuários de fora da equipe e comparar roteiros feitos com e sem IA.",
+      "No planejamento, a IA escolheu bem os problemas, mas descreveu caminhos que não existiam. Na coleta e na análise, acelerou e ampliou a cobertura, mas teve pontos cegos, misturou falhas próprias com problemas reais e não deixou a classificação mais consistente. Por isso ela funcionou bem como mais um avaliador, revisado por pessoas.",
   },
   {
     title: "Encerramento",

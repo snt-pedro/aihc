@@ -1,4 +1,4 @@
-import { SlideLayout, SlideTitle, TodoBox, Verdict, type SlideProps } from "../SlideLayout";
+import { SlideLayout, SlideTitle, Verdict, type SlideProps } from "../SlideLayout";
 import { Phone, type Mark } from "../Phone";
 
 const cases: {
@@ -80,9 +80,6 @@ export default function Planejamento({ index, total }: SlideProps) {
                   Descreveu caminhos que não existiam
                 </span>
               </div>
-            </div>
-            <div style={{ marginTop: "auto" }}>
-              <TodoBox>ferramenta, prompt e o que o squad mudou no roteiro</TodoBox>
             </div>
           </div>
 

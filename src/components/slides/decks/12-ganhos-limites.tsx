@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { AlertTriangle, Check, UserRound, X, type LucideIcon } from "lucide-react";
-import { SlideLayout, SlideTitle, TodoBox, type SlideProps } from "../SlideLayout";
+import { SlideLayout, SlideTitle, type SlideProps } from "../SlideLayout";
 import { execucao, fmt } from "@/lib/dados";
 
 const columns: { name: string; icon: LucideIcon; red: boolean; items: ReactNode[] }[] = [
@@ -18,7 +18,7 @@ const columns: { name: string; icon: LucideIcon; red: boolean; items: ReactNode[
     icon: X,
     red: true,
     items: [
-      "Descreveu a interface que imaginava (T3, T4 e T6)",
+      "Descreveu a interface que imaginava (T3, T4 e T6) no roteiro",
       "O agente só vê o que a interface expõe: não viu o rótulo de anúncio nem o zoom que volta",
     ],
   },
@@ -93,7 +93,6 @@ export default function GanhosLimites({ index, total }: SlideProps) {
                   </span>
                 </div>
               ))}
-              {c.name === "Ganhos" && <TodoBox>tempo gasto em cada etapa, com e sem IA</TodoBox>}
             </div>
           ))}
         </div>

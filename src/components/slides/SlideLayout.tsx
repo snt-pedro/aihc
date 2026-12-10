@@ -73,25 +73,6 @@ export function SlideTitle({ children }: { children: ReactNode }) {
   );
 }
 
-/** Caixa tracejada amarela para um trecho que o artigo ainda deixa em aberto. */
-export function TodoBox({ children }: { children: ReactNode }) {
-  return (
-    <div
-      className="slide-caption"
-      style={{
-        border: "2px dashed var(--slide-amber)",
-        background: "#fff4d6",
-        color: "var(--slide-amber)",
-        borderRadius: 20,
-        padding: "14px 20px",
-        fontWeight: 600,
-      }}
-    >
-      A preencher: {children}
-    </div>
-  );
-}
-
 /** Ícone redondo de veredito: acertou (✓) ou errou (✗). */
 export function Verdict({ ok, size = 44 }: { ok: boolean; size?: number }) {
   const Icon = ok ? Check : X;

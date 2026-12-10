@@ -16,7 +16,7 @@ const stats = [
 ];
 
 // Captura com os elementos numerados e trechos de runs\destaques.
-const screens = [
+const screens: { image: string; video?: string; caption?: string; alt: string }[] = [
   {
     image: "/niel/t1-busca-visao-do-agente.jpg",
     caption: "O que ele lê: cada caixa é um elemento",
@@ -25,13 +25,11 @@ const screens = [
   {
     image: "/niel/3-t2-excluir-escondido-em-editar.jpg",
     video: "/niel/3-t2-excluir-escondido-em-editar.mp4",
-    caption: "T2 · Excluir fica escondido em “Edit”",
     alt: "Vídeo da T2: o agente segura o Pin, abre Edit e acha Delete this Pin",
   },
   {
     image: "/niel/5-t3-tune-feed-so-no-fim.jpg",
     video: "/niel/5-t3-tune-feed-so-no-fim.mp4",
-    caption: "T3 · “Tune feed” só aparece no passo 44",
     alt: "Vídeo da T3: o controle Tune feed aparece num aviso depois de See less",
   },
 ];
@@ -126,12 +124,14 @@ export default function Niel({ index, total }: SlideProps) {
               style={{ gap: 16, width: LAYOUT.phoneWidth + 60 }}
             >
               <Phone image={sc.image} video={sc.video} width={LAYOUT.phoneWidth} alt={sc.alt} />
-              <figcaption
-                className="slide-caption text-center"
-                style={{ fontSize: 23, fontWeight: 600, lineHeight: 1.3 }}
-              >
-                {sc.caption}
-              </figcaption>
+              {sc.caption && (
+                <figcaption
+                  className="slide-caption text-center"
+                  style={{ fontSize: 23, fontWeight: 600, lineHeight: 1.3 }}
+                >
+                  {sc.caption}
+                </figcaption>
+              )}
             </figure>
           ))}
         </div>

@@ -52,9 +52,7 @@ O navegador lembra essa opção nas próximas exportações.
 
 O apresentador e o roteiro de cada slide ficam em `src/lib/slides.ts`.
 
-O texto segue o artigo em `prism` (LaTeX). As caixas amarelas **A preencher** marcam o que ele ainda
-deixa em aberto (ferramenta, prompt e mudanças no roteiro do planejamento; tempo gasto com e sem IA).
-Elas saem no PDF: troque o texto ou remova a caixa antes de apresentar.
+O texto segue o artigo em `prism` (LaTeX).
 
 Os números de "Achados em comum" (heurística principal de cada ruptura e os quatro problemas achados
 por todos) foram contados nos quatro relatórios de execução e estão em `src/lib/dados.ts`.
@@ -65,7 +63,7 @@ por todos) foram contados nos quatro relatórios de execução e estão em `src/
 src/
   components/slides/
     decks/            um arquivo por slide (01-capa.tsx … 15-encerramento.tsx)
-    SlideLayout.tsx   cabeçalho, rodapé, SlideTitle, Verdict e a caixa TodoBox
+    SlideLayout.tsx   cabeçalho, rodapé, SlideTitle e Verdict
     Phone.tsx         celular com captura ou trecho de vídeo do NIEL (no PDF, sai a imagem)
     PresenterNotes.tsx  rodapé do apresentador
   lib/

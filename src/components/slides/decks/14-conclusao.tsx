@@ -1,19 +1,14 @@
-import { Bot, Eye, Users, Scale } from "lucide-react";
+import { Bot, Eye } from "lucide-react";
 import { SlideLayout, SlideTitle, type SlideProps } from "../SlideLayout";
 
 const people = ["Julio", "Jardel", "Avelino", "Pedro"];
 
-const next = [
-  { icon: Users, text: "Repetir com usuários de fora da equipe" },
-  { icon: Scale, text: "Comparar roteiros feitos com e sem IA" },
-];
-
 // Ajustes de layout (px do slide 1920×1080).
 const LAYOUT = {
   /** Tamanho da frase da conclusão. */
-  statementSize: 52,
+  statementSize: 68,
   /** Largura máxima da frase da conclusão. */
-  statementWidth: 1400,
+  statementWidth: 1728,
   /** Diâmetro dos avatares. */
   avatarSize: 120,
   /** Espaço entre a frase e os avatares. */
@@ -34,8 +29,7 @@ export default function Conclusao({ index, total }: SlideProps) {
             maxWidth: LAYOUT.statementWidth,
           }}
         >
-          A IA funcionou melhor como <b style={{ color: "var(--slide-red)" }}>mais um avaliador</b>,
-          revisado por pessoas, do que como fonte confiável por si só.
+          A IA funcionou bem como <b style={{ color: "var(--slide-red)" }}>mais um avaliador</b>
         </p>
 
         <div className="flex items-end justify-between">
@@ -109,23 +103,6 @@ export default function Conclusao({ index, total }: SlideProps) {
                 IA, sob revisão
               </span>
             </div>
-          </div>
-
-          {/* trabalhos futuros */}
-          <div className="flex flex-col" style={{ gap: 14 }}>
-            <span className="slide-kicker" style={{ color: "var(--slide-muted)", fontSize: 20 }}>
-              Trabalhos futuros
-            </span>
-            {next.map((n) => (
-              <span
-                key={n.text}
-                className="slide-chip inline-flex items-center"
-                style={{ gap: 14, fontSize: 24, background: "#fff" }}
-              >
-                <n.icon size={28} strokeWidth={2.2} color="var(--slide-red)" />
-                {n.text}
-              </span>
-            ))}
           </div>
         </div>
       </div>

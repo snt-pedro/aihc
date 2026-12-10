@@ -3,21 +3,9 @@ import { ArrowRight, Check, ClipboardList, Smartphone, Tags, UserRound, X } from
 import { SlideLayout, SlideTitle, type SlideProps } from "../SlideLayout";
 
 const stages = [
-  {
-    name: "Planejamento",
-    icon: ClipboardList,
-    ai: "Classificou 30 comentários negativos da Play Store e montou o roteiro de 6 tarefas",
-  },
-  {
-    name: "Coleta",
-    icon: Smartphone,
-    ai: "Cada avaliador usou como quis; um deles delegou a execução a um agente",
-  },
-  {
-    name: "Análise",
-    icon: Tags,
-    ai: "Apoiou a classificação por heurística e severidade de Nielsen",
-  },
+  { name: "Planejamento", icon: ClipboardList, ai: "Montou o roteiro de tarefas" },
+  { name: "Coleta", icon: Smartphone, ai: "Apoiou a execução e o registro" },
+  { name: "Análise", icon: Tags, ai: "Sugeriu heurística e severidade" },
 ];
 
 const lenses = [
@@ -28,32 +16,20 @@ const lenses = [
 
 // Ajustes de layout (px do slide 1920×1080).
 const LAYOUT = {
-  /** Espaço entre título e subtítulo. */
-  titleGap: 24,
-  /** Distância do subtítulo às etapas. */
-  stagesTop: 64,
+  /** Distância do título às etapas. */
+  stagesTop: 88,
   /** Espaço interno dos cartões das etapas. */
-  stagePadding: "40px 40px 44px",
+  stagePadding: "44px 40px 48px",
   /** Diâmetro do círculo do ícone das etapas. */
-  stageIconSize: 96,
+  stageIconSize: 104,
   /** Distância das etapas às três perguntas. */
-  lensesTop: 56,
+  lensesTop: 72,
 };
 
 export default function Foco({ index, total }: SlideProps) {
   return (
     <SlideLayout index={index} total={total} kicker="Introdução">
-      <div className="flex flex-col" style={{ gap: LAYOUT.titleGap }}>
-        <SlideTitle>
-          O foco é o <span style={{ color: "var(--slide-red)" }}>processo</span>, não o Pinterest
-        </SlideTitle>
-        <span className="slide-body-lg" style={{ color: "#444" }}>
-          Avaliar dá trabalho{" "}
-          <span style={{ color: "var(--slide-muted)" }}>(Barbosa &amp; Silva, 2011)</span>, e a IA
-          pode soar certa sem estar{" "}
-          <span style={{ color: "var(--slide-muted)" }}>(Ji et al., 2023)</span>.
-        </span>
-      </div>
+      <SlideTitle>Objetivo</SlideTitle>
 
       {/* as três etapas com IA */}
       <div className="flex items-stretch" style={{ gap: 20, marginTop: LAYOUT.stagesTop }}>
@@ -61,38 +37,24 @@ export default function Foco({ index, total }: SlideProps) {
           <Fragment key={s.name}>
             <div
               className="slide-pin flex flex-1 flex-col"
-              style={{ padding: LAYOUT.stagePadding, gap: 22 }}
+              style={{ padding: LAYOUT.stagePadding, gap: 24 }}
             >
-              <div className="flex items-center justify-between">
-                <span
-                  className="flex items-center justify-center"
-                  style={{
-                    width: LAYOUT.stageIconSize,
-                    height: LAYOUT.stageIconSize,
-                    borderRadius: 999,
-                    background: "var(--slide-red)",
-                    color: "#fff",
-                  }}
-                >
-                  <s.icon size={LAYOUT.stageIconSize * 0.48} strokeWidth={2.2} />
-                </span>
-                <span
-                  className="slide-display slide-num"
-                  style={{
-                    fontSize: 88,
-                    fontWeight: 800,
-                    lineHeight: 1,
-                    color: "var(--slide-line)",
-                  }}
-                >
-                  {i + 1}
-                </span>
-              </div>
+              <span
+                className="flex items-center justify-center"
+                style={{
+                  width: LAYOUT.stageIconSize,
+                  height: LAYOUT.stageIconSize,
+                  borderRadius: 999,
+                  background: "var(--slide-red)",
+                  color: "#fff",
+                }}
+              >
+                <s.icon size={LAYOUT.stageIconSize * 0.48} strokeWidth={2.2} />
+              </span>
               <span className="slide-subtitle" style={{ fontWeight: 800 }}>
-                {s.name}
+                {i + 1}. {s.name}
               </span>
               <span className="slide-body" style={{ color: "#444" }}>
-                <span style={{ fontWeight: 700, color: "var(--slide-fg)" }}>IA: </span>
                 {s.ai}
               </span>
             </div>
@@ -117,10 +79,10 @@ export default function Foco({ index, total }: SlideProps) {
           <span
             key={l.text}
             className="slide-chip inline-flex items-center"
-            style={{ gap: 12, fontSize: 26, background: "#fff" }}
+            style={{ gap: 12, fontSize: 28, background: "#fff" }}
           >
             <l.icon
-              size={28}
+              size={30}
               strokeWidth={3}
               color={l.red ? "var(--slide-red)" : "var(--slide-fg)"}
             />

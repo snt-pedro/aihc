@@ -18,7 +18,7 @@ const LAYOUT = {
   /** Largura da coluna da severidade média. */
   sevColumn: 140,
   /** Altura das linhas dos avaliadores. */
-  rowHeight: 96,
+  rowHeight: 116,
   /** Diâmetro de cada ponto (uma ruptura). */
   dot: 20,
   /** Pontos por linha dentro de uma célula. */
@@ -27,16 +27,22 @@ const LAYOUT = {
 
 export default function Execucao({ index, total }: SlideProps) {
   return (
-    <SlideLayout index={index} total={total} kicker="Teste de usabilidade">
+    <SlideLayout index={index} total={total} kicker="Estudo de caso">
       <div className="flex flex-1 flex-col" style={{ gap: LAYOUT.titleGap }}>
         <div className="flex flex-col" style={{ gap: 14 }}>
-          <SlideTitle>
-            Cada um executou as <span style={{ color: "var(--slide-red)" }}>6 tarefas</span> sozinho
-          </SlideTitle>
-          <span className="slide-caption" style={{ color: "#444" }}>
-            No lugar da persona, sem ver o caminho esperado, anotando toda{" "}
-            <b style={{ color: "var(--slide-fg)" }}>ruptura</b>: hesitação, caminho errado, toque em
-            anúncio, algo não encontrado…
+          <SlideTitle>Execução do teste</SlideTitle>
+          <span className="slide-caption flex items-center" style={{ color: "#444", gap: 12 }}>
+            Cada avaliador fez as 6 tarefas sozinho, no lugar da persona. Cada
+            <span
+              style={{
+                display: "inline-block",
+                width: LAYOUT.dot,
+                height: LAYOUT.dot,
+                borderRadius: 999,
+                background: "var(--slide-red)",
+              }}
+            />
+            é uma ruptura.
           </span>
         </div>
 
@@ -44,7 +50,7 @@ export default function Execucao({ index, total }: SlideProps) {
           className="grid items-center"
           style={{
             gridTemplateColumns: `${LAYOUT.whoColumn}px repeat(6, 1fr) ${LAYOUT.totalColumn}px ${LAYOUT.sevColumn}px`,
-            gridTemplateRows: `auto repeat(${execucao.length}, ${LAYOUT.rowHeight}px) auto`,
+            gridTemplateRows: `auto repeat(${execucao.length}, ${LAYOUT.rowHeight}px)`,
             columnGap: 8,
           }}
         >
@@ -134,60 +140,11 @@ export default function Execucao({ index, total }: SlideProps) {
               </Fragment>
             );
           })}
-
-          {/* quantos avaliadores tiveram ruptura em cada tarefa */}
-          <span
-            className="slide-caption"
-            style={{ borderTop: thickLine, paddingTop: 18, fontWeight: 700, alignSelf: "stretch" }}
-          >
-            Avaliadores com ruptura
-          </span>
-          {tarefas.map((t, i) => {
-            const hit = execucao.map((e) => e.rupturas[i] > 0);
-            const count = hit.filter(Boolean).length;
-            return (
-              <div
-                key={t.id}
-                className="flex flex-col items-center"
-                style={{ borderTop: thickLine, paddingTop: 18, gap: 8, alignSelf: "stretch" }}
-              >
-                <div className="flex" style={{ gap: 5 }}>
-                  {hit.map((h, j) => (
-                    <span
-                      key={j}
-                      style={{
-                        width: 14,
-                        height: 14,
-                        borderRadius: 4,
-                        background: h ? "var(--slide-fg)" : "transparent",
-                        border: h ? "none" : "2px solid var(--slide-muted)",
-                      }}
-                    />
-                  ))}
-                </div>
-                <span className="slide-caption slide-num" style={{ fontWeight: 700 }}>
-                  {count} de 4
-                </span>
-              </div>
-            );
-          })}
-          <span
-            className="slide-caption"
-            style={{
-              gridColumn: "span 2",
-              borderTop: thickLine,
-              paddingTop: 18,
-              color: "#444",
-              alignSelf: "stretch",
-            }}
-          >
-            Toda tarefa quebrou para <b style={{ color: "var(--slide-fg)" }}>3 ou 4</b> avaliadores
-          </span>
         </div>
 
         <div
           className="flex items-center"
-          style={{ gap: 12, color: "var(--slide-muted)", marginTop: -8 }}
+          style={{ gap: 12, color: "var(--slide-muted)", marginTop: 8 }}
         >
           <Info size={22} />
           <span className="slide-caption" style={{ fontSize: 21 }}>
@@ -201,7 +158,6 @@ export default function Execucao({ index, total }: SlideProps) {
 }
 
 const line = "2px solid var(--slide-line)";
-const thickLine = "2px solid var(--slide-fg)";
 
 /** Um ponto por ruptura, até três por linha. */
 function Dots({ n }: { n: number }) {

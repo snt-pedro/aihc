@@ -18,12 +18,7 @@ function waitForImages(document: Document): Promise<void> {
 }
 
 export async function exportSlidesToPdf(options: ExportOptions = {}): Promise<void> {
-  const {
-    filename = "Ate-onde-a-IA-ajuda-Pinterest.pdf",
-    onProgress,
-    onComplete,
-    onError,
-  } = options;
+  const { filename = "Avaliacao-Pinterest-com-IA.pdf", onProgress, onComplete, onError } = options;
   let printWindow: Window | null = null;
 
   try {

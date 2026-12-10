@@ -77,7 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Até onde a IA ajuda? · Pinterest" },
+      { title: "Avaliação do Pinterest com IA" },
       {
         name: "description",
         content: "Relato de uma avaliação de usabilidade do Pinterest com apoio de IA generativa.",

@@ -1,6 +1,7 @@
 /**
- * Números do artigo "Até onde a IA ajuda?" usados em mais de um slide.
- * Fonte: Tabelas 1 e 2, Seção 5.1 e Figura 1 do artigo; achados do NIEL vêm do relatório do Pedro.
+ * Números do artigo (versão em `prism`) usados nos slides.
+ * Fonte: Tabelas 1 e 2, Seção 5.1 e Figura 1 do artigo; heurísticas e achados em comum vêm dos
+ * quatro relatórios de execução (Jardel, Julio, Avelino e Pedro).
  */
 
 export type Avaliador = "Julio" | "Jardel" | "Avelino" | "Pedro";
@@ -22,7 +23,7 @@ export const tarefas: {
   },
   {
     id: "T2",
-    nome: "Salvar uma referência e removê-la",
+    nome: "Salvar uma referência e removê‑la",
     personas: ["Mariana"],
     criterio: "O Pin entra na pasta “Sala” e depois sai dela",
   },
@@ -93,7 +94,7 @@ export const execucao: {
   },
   {
     nome: "Pedro",
-    plataforma: "Emulador Android 14 · NIEL",
+    plataforma: "Android 14 · emulador Pixel 7",
     tipo: "agente",
     rupturas: [4, 4, 6, 3, 2, 3],
     total: 22,
@@ -117,6 +118,94 @@ export const concordanciaPares: { a: Avaliador; b: Avaliador; valor: number }[] 
   { a: "Jardel", b: "Julio", valor: 0.25 },
   { a: "Jardel", b: "Avelino", valor: 0.25 },
   { a: "Jardel", b: "Pedro", valor: 0.21 },
+];
+
+/**
+ * Heurística principal (a primeira registrada) de cada uma das 58 rupturas dos quatro relatórios.
+ * H9 e H10 só aparecem como secundárias.
+ */
+export const heuristicas: { id: string; nome: string; porAvaliador: Record<Avaliador, number> }[] =
+  [
+    {
+      id: "H1",
+      nome: "Visibilidade do status",
+      porAvaliador: { Julio: 0, Jardel: 3, Avelino: 3, Pedro: 7 },
+    },
+    {
+      id: "H2",
+      nome: "Correspondência com o mundo real",
+      porAvaliador: { Julio: 4, Jardel: 0, Avelino: 0, Pedro: 2 },
+    },
+    {
+      id: "H3",
+      nome: "Controle e liberdade",
+      porAvaliador: { Julio: 1, Jardel: 2, Avelino: 1, Pedro: 2 },
+    },
+    {
+      id: "H4",
+      nome: "Consistência e padrões",
+      porAvaliador: { Julio: 1, Jardel: 0, Avelino: 1, Pedro: 3 },
+    },
+    {
+      id: "H5",
+      nome: "Prevenção de erros",
+      porAvaliador: { Julio: 1, Jardel: 1, Avelino: 0, Pedro: 2 },
+    },
+    {
+      id: "H6",
+      nome: "Reconhecimento em vez de memorização",
+      porAvaliador: { Julio: 2, Jardel: 2, Avelino: 4, Pedro: 3 },
+    },
+    {
+      id: "H7",
+      nome: "Flexibilidade e eficiência",
+      porAvaliador: { Julio: 4, Jardel: 1, Avelino: 2, Pedro: 2 },
+    },
+    {
+      id: "H8",
+      nome: "Estética e design minimalista",
+      porAvaliador: { Julio: 2, Jardel: 1, Avelino: 0, Pedro: 1 },
+    },
+    {
+      id: "H9",
+      nome: "Recuperação de erros",
+      porAvaliador: { Julio: 0, Jardel: 0, Avelino: 0, Pedro: 0 },
+    },
+    {
+      id: "H10",
+      nome: "Ajuda e documentação",
+      porAvaliador: { Julio: 0, Jardel: 0, Avelino: 0, Pedro: 0 },
+    },
+  ];
+
+/** Quantos dos 27 problemas distintos foram achados por 4, por 2 ou 3 e por um só avaliador. */
+export const problemasPorAlcance = { todos: 4, doisOuTres: 6, umSo: 17 };
+
+/**
+ * Os 4 problemas achados pelos quatro e a primeira heurística que cada um registrou para ele
+ * (tabela de comparação do relatório do Pedro).
+ */
+export const achadosPorTodos: { tarefa: string; nome: string; h: Record<Avaliador, string> }[] = [
+  {
+    tarefa: "T1",
+    nome: "Anúncios iguais aos Pins orgânicos",
+    h: { Jardel: "H5", Julio: "H5", Avelino: "H4", Pedro: "H1" },
+  },
+  {
+    tarefa: "T3",
+    nome: "Controle do feed escondido",
+    h: { Jardel: "H6", Julio: "H2", Avelino: "H6", Pedro: "H2" },
+  },
+  {
+    tarefa: "T5",
+    nome: "Pasta sem filtro nem busca",
+    h: { Jardel: "H7", Julio: "H7", Avelino: "H7", Pedro: "H7" },
+  },
+  {
+    tarefa: "T6",
+    nome: "Métricas só em conta comercial",
+    h: { Jardel: "H6", Julio: "H2", Avelino: "H1", Pedro: "H1" },
+  },
 ];
 
 /** Número com vírgula decimal (0,37). */

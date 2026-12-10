@@ -1,5 +1,5 @@
 import { Bot, Eye, Users, Scale } from "lucide-react";
-import { SlideLayout, type SlideProps } from "../SlideLayout";
+import { SlideLayout, SlideTitle, type SlideProps } from "../SlideLayout";
 
 const people = ["Julio", "Jardel", "Avelino", "Pedro"];
 
@@ -10,10 +10,10 @@ const next = [
 
 // Ajustes de layout (px do slide 1920×1080).
 const LAYOUT = {
-  /** Tamanho da frase principal. */
-  statementSize: 76,
-  /** Largura máxima da frase principal. */
-  statementWidth: 1500,
+  /** Tamanho da frase da conclusão. */
+  statementSize: 52,
+  /** Largura máxima da frase da conclusão. */
+  statementWidth: 1400,
   /** Diâmetro dos avatares. */
   avatarSize: 120,
   /** Espaço entre a frase e os avatares. */
@@ -23,21 +23,20 @@ const LAYOUT = {
 export default function Conclusao({ index, total }: SlideProps) {
   return (
     <SlideLayout index={index} total={total} kicker="Conclusão">
+      <SlideTitle>Conclusão</SlideTitle>
       <div className="flex flex-1 flex-col justify-center" style={{ gap: LAYOUT.blockGap }}>
-        <h2
-          className="slide-display m-0"
+        <p
+          className="m-0"
           style={{
             fontSize: LAYOUT.statementSize,
-            fontWeight: 800,
-            lineHeight: 1.08,
-            letterSpacing: "-0.03em",
+            fontWeight: 600,
+            lineHeight: 1.25,
             maxWidth: LAYOUT.statementWidth,
           }}
         >
-          A IA funcionou melhor como{" "}
-          <span style={{ color: "var(--slide-red)" }}>mais um avaliador</span>, revisado por
-          pessoas, do que como fonte confiável por si só.
-        </h2>
+          A IA funcionou melhor como <b style={{ color: "var(--slide-red)" }}>mais um avaliador</b>,
+          revisado por pessoas, do que como fonte confiável por si só.
+        </p>
 
         <div className="flex items-end justify-between">
           {/* quatro pessoas + a IA na mesma fila */}

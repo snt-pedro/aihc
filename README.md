@@ -44,30 +44,33 @@ O navegador lembra essa opção nas próximas exportações.
 
 | Slides | Quem | Assunto |
 |---|---|---|
-| 1–3 | Jardel | Capa, foco no processo, trabalhos relacionados |
-| 4–6 | Julio | Do comentário à tarefa, execução do teste, etapa 1 (planejamento) |
-| 7–9 | Pedro | Etapa 2 (coleta com o NIEL), o que o NIEL viu, etapa 3 (análise) |
-| 10–12 | Avelino | Concordância, ganhos e limites, recomendações |
-| 13–14 | Jardel | Conclusão e encerramento |
+| 1–3 | Jardel | Capa, objetivo, trabalhos relacionados |
+| 4–6 | Julio | Roteiro do teste, execução do teste, etapa 1 (planejamento) |
+| 7–9 | Pedro | Etapa 2 (coleta), coleta com o agente NIEL, etapa 3 (análise e classificação) |
+| 10–12 | Avelino | Achados em comum, concordância, ganhos, limitações e riscos |
+| 13–15 | Jardel | Recomendações, conclusão e encerramento |
 
 O apresentador e o roteiro de cada slide ficam em `src/lib/slides.ts`.
 
-As caixas amarelas **A preencher** marcam o que o artigo ainda deixa em aberto (ferramenta e prompt do
-planejamento, uso da IA por Julio, Jardel e Avelino, tempo gasto com e sem IA). Elas saem no PDF:
-troque o texto ou remova a caixa antes de apresentar.
+O texto segue o artigo em `prism` (LaTeX). As caixas amarelas **A preencher** marcam o que ele ainda
+deixa em aberto (ferramenta, prompt e mudanças no roteiro do planejamento; tempo gasto com e sem IA).
+Elas saem no PDF: troque o texto ou remova a caixa antes de apresentar.
+
+Os números de "Achados em comum" (heurística principal de cada ruptura e os quatro problemas achados
+por todos) foram contados nos quatro relatórios de execução e estão em `src/lib/dados.ts`.
 
 ## Estrutura
 
 ```
 src/
   components/slides/
-    decks/            um arquivo por slide (01-capa.tsx, 02-foco.tsx, ...)
-    SlideLayout.tsx   cabeçalho, rodapé, SlideTitle, Verdict, StageTag e os marcadores Todo/TodoBox
+    decks/            um arquivo por slide (01-capa.tsx … 15-encerramento.tsx)
+    SlideLayout.tsx   cabeçalho, rodapé, SlideTitle, Verdict e a caixa TodoBox
     Phone.tsx         celular com captura ou trecho de vídeo do NIEL (no PDF, sai a imagem)
     PresenterNotes.tsx  rodapé do apresentador
   lib/
     slides.ts         ordem dos slides, apresentador e roteiro de cada um
-    dados.ts          números do artigo usados nos gráficos (Tabelas 1 e 2, Figura 1)
+    dados.ts          números do artigo e dos relatórios usados nos gráficos
   routes/             páginas (/slides/$index)
   styles.css          tema dos slides (cores, tamanhos de fonte, tabelas)
 public/

@@ -2,8 +2,6 @@ import { ArrowRight, Sparkles, Star } from "lucide-react";
 import { SlideLayout, SlideTitle, type SlideProps } from "../SlideLayout";
 import { personas, tarefas, type Persona } from "@/lib/dados";
 
-const taskParts = ["preparação", "cenário", "critério de sucesso", "caminho esperado"];
-
 // Ajustes de layout (px do slide 1920×1080).
 const LAYOUT = {
   /** Distância entre o título e o conteúdo. */
@@ -15,7 +13,7 @@ const LAYOUT = {
   /** Largura da coluna da seta "IA classifica". */
   arrowColumn: 250,
   /** Espaço interno dos cartões das tarefas. */
-  taskPadding: "20px 24px",
+  taskPadding: "30px 28px",
   /** Espaço entre os cartões das tarefas. */
   tasksGap: 14,
   /** Diâmetro do avatar das personas. */
@@ -26,9 +24,7 @@ export default function Roteiro({ index, total }: SlideProps) {
   return (
     <SlideLayout index={index} total={total} kicker="Estudo de caso">
       <div className="flex flex-1 flex-col" style={{ gap: LAYOUT.titleGap }}>
-        <SlideTitle>
-          De <span style={{ color: "var(--slide-red)" }}>30 queixas</span> a 6 tarefas
-        </SlideTitle>
+        <SlideTitle>Roteiro do teste</SlideTitle>
 
         <div className="flex flex-1 items-start">
           {/* 30 comentários negativos */}
@@ -78,18 +74,12 @@ export default function Roteiro({ index, total }: SlideProps) {
               IA classifica
             </span>
             <ArrowRight size={56} color="var(--slide-red)" strokeWidth={2.4} />
-            <span
-              className="slide-caption text-center"
-              style={{ color: "var(--slide-muted)", fontSize: 20 }}
-            >
-              os problemas mais relatados viram tarefas
-            </span>
           </div>
 
           {/* 6 tarefas */}
           <div className="flex flex-1 flex-col" style={{ gap: 18 }}>
             <span className="slide-kicker" style={{ color: "var(--slide-muted)", fontSize: 20 }}>
-              Roteiro do teste
+              6 tarefas
             </span>
             <div className="grid grid-cols-2" style={{ gap: LAYOUT.tasksGap }}>
               {tarefas.map((t) => (
@@ -107,7 +97,7 @@ export default function Roteiro({ index, total }: SlideProps) {
                     </span>
                     <span
                       className="flex-1"
-                      style={{ fontSize: 25, fontWeight: 700, lineHeight: 1.2 }}
+                      style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.2 }}
                     >
                       {t.nome}
                     </span>
@@ -119,24 +109,7 @@ export default function Roteiro({ index, total }: SlideProps) {
                       ))}
                     </div>
                   </div>
-                  <span className="slide-caption" style={{ fontSize: 21, color: "#555" }}>
-                    {t.criterio}
-                  </span>
                 </div>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center" style={{ gap: 10, marginTop: 6 }}>
-              <span className="slide-caption" style={{ color: "var(--slide-muted)", fontSize: 21 }}>
-                Cada tarefa tem
-              </span>
-              {taskParts.map((p) => (
-                <span
-                  key={p}
-                  className="slide-chip"
-                  style={{ fontSize: 20, padding: "10px 18px", background: "#fff" }}
-                >
-                  {p}
-                </span>
               ))}
             </div>
           </div>

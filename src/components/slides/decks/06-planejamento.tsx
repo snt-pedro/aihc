@@ -1,12 +1,4 @@
-import { ClipboardList } from "lucide-react";
-import {
-  SlideLayout,
-  SlideTitle,
-  StageTag,
-  TodoBox,
-  Verdict,
-  type SlideProps,
-} from "../SlideLayout";
+import { SlideLayout, SlideTitle, TodoBox, Verdict, type SlideProps } from "../SlideLayout";
 import { Phone, type Mark } from "../Phone";
 
 const cases: {
@@ -21,15 +13,15 @@ const cases: {
   {
     task: "T3",
     script: "Tocar em “Ajustar feed inicial”",
-    reality: "A opção se chama “Refinar suas recomendações”",
+    reality: "No app: “Refinar suas recomendações”",
     image: "/niel/t3-configuracoes-visao-do-agente.jpg",
     marks: [{ top: 37, left: 0.5, width: 99, height: 5.2 }],
     alt: "Configurações do Pinterest com a opção Refine your recommendations destacada",
   },
   {
     task: "T4",
-    script: "Tocar na imagem para abri-la em tela cheia (os botões somem)",
-    reality: "“Nada aconteceu”: os ícones continuaram sobre a foto",
+    script: "Tocar na foto: os botões somem",
+    reality: "Os ícones continuaram sobre a foto",
     image: "/niel/6-t4-foto-sem-visualizacao-limpa.jpg",
     marks: [
       { top: 5.5, left: 1, width: 98, height: 7 },
@@ -39,8 +31,8 @@ const cases: {
   },
   {
     task: "T6",
-    script: "Abrir o Pin e ler os “Cliques de saída”",
-    reality: "Métricas só em conta comercial: todos esbarraram nisso",
+    script: "Abrir o Pin e ler “Cliques de saída”",
+    reality: "Métricas só em conta comercial",
     image: "/niel/1-t6-metricas-so-conta-comercial.jpg",
     video: "/niel/1-t6-metricas-so-conta-comercial.mp4",
     alt: "Pin publicado sem métricas, só com o convite para mudar para conta comercial",
@@ -65,30 +57,32 @@ export default function Planejamento({ index, total }: SlideProps) {
   return (
     <SlideLayout index={index} total={total} kicker="Relato da experiência com IA">
       <div className="flex flex-1 flex-col" style={{ gap: LAYOUT.titleGap }}>
-        <SlideTitle>
-          Acertou os problemas, <span style={{ color: "var(--slide-red)" }}>imaginou</span> a
-          interface
-        </SlideTitle>
+        <SlideTitle>Etapa 1: planejamento</SlideTitle>
 
         <div className="flex flex-1" style={{ gap: LAYOUT.columnsGap }}>
           {/* veredito */}
-          <div className="flex flex-col" style={{ width: LAYOUT.leftColumn, gap: 22 }}>
-            <StageTag n={1} name="Planejamento" icon={ClipboardList} />
-            <div className="flex items-start" style={{ gap: 18 }}>
-              <Verdict ok />
-              <span className="slide-body" style={{ fontSize: 27 }}>
-                <b>Problemas certos:</b> as 6 tarefas geraram rupturas para 3 ou 4 dos 4 avaliadores
-              </span>
+          <div className="flex flex-col" style={{ width: LAYOUT.leftColumn, gap: 40 }}>
+            <div className="flex items-start" style={{ gap: 20 }}>
+              <Verdict ok size={48} />
+              <div className="flex flex-col" style={{ gap: 6 }}>
+                <span style={{ fontSize: 36, fontWeight: 800, lineHeight: 1.15 }}>
+                  Escolheu bem os problemas
+                </span>
+                <span className="slide-body" style={{ color: "#444", fontSize: 27 }}>
+                  Toda tarefa quebrou para 3 ou 4 avaliadores
+                </span>
+              </div>
             </div>
-            <div className="flex items-start" style={{ gap: 18 }}>
-              <Verdict ok={false} />
-              <span className="slide-body" style={{ fontSize: 27 }}>
-                <b>Caminhos inventados:</b> o roteiro descrevia telas e botões que não existiam
-              </span>
+            <div className="flex items-start" style={{ gap: 20 }}>
+              <Verdict ok={false} size={48} />
+              <div className="flex flex-col" style={{ gap: 6 }}>
+                <span style={{ fontSize: 36, fontWeight: 800, lineHeight: 1.15 }}>
+                  Descreveu caminhos que não existiam
+                </span>
+              </div>
             </div>
-            <div className="flex flex-col" style={{ gap: 12, marginTop: "auto" }}>
-              <TodoBox>ferramenta usada, prompt e trecho da resposta com a classificação</TodoBox>
-              <TodoBox>o que o squad mudou no roteiro antes do teste</TodoBox>
+            <div style={{ marginTop: "auto" }}>
+              <TodoBox>ferramenta, prompt e o que o squad mudou no roteiro</TodoBox>
             </div>
           </div>
 
@@ -105,7 +99,7 @@ export default function Planejamento({ index, total }: SlideProps) {
                     borderBottomLeftRadius: 6,
                     background: "var(--slide-fg)",
                     color: "var(--slide-bg)",
-                    minHeight: 112,
+                    minHeight: 100,
                   }}
                 >
                   <span
@@ -113,7 +107,7 @@ export default function Planejamento({ index, total }: SlideProps) {
                   >
                     {c.task} · O ROTEIRO DIZIA
                   </span>
-                  <span style={{ fontSize: 22, lineHeight: 1.3, fontWeight: 600 }}>{c.script}</span>
+                  <span style={{ fontSize: 24, lineHeight: 1.3, fontWeight: 600 }}>{c.script}</span>
                 </div>
                 <Phone
                   image={c.image}
@@ -124,7 +118,7 @@ export default function Planejamento({ index, total }: SlideProps) {
                 />
                 <div className="flex w-full items-start" style={{ gap: 12 }}>
                   <Verdict ok={false} size={32} />
-                  <span className="slide-caption" style={{ fontSize: 22, fontWeight: 600 }}>
+                  <span className="slide-caption" style={{ fontSize: 24, fontWeight: 600 }}>
                     {c.reality}
                   </span>
                 </div>

@@ -1,221 +1,166 @@
-import { Fragment } from "react";
-import { ArrowRight, Brain, Hand, ScanEye, Smartphone } from "lucide-react";
-import { SlideLayout, SlideTitle, StageTag, TodoBox, type SlideProps } from "../SlideLayout";
-import { Phone } from "../Phone";
+import { ArrowRight, Bot, Monitor, Smartphone } from "lucide-react";
+import { SlideLayout, SlideTitle, type SlideProps } from "../SlideLayout";
+import type { Avaliador } from "@/lib/dados";
 
-const loop = [
-  { icon: ScanEye, name: "Lê a tela", d: "lista de elementos de acessibilidade" },
-  { icon: Brain, name: "Decide", d: "Claude Opus 5.5" },
-  { icon: Hand, name: "Age", d: "toque · digitação · rolagem · pinça" },
+// Seção 4.2 do artigo: como cada avaliador usou a IA ao executar e registrar as tarefas.
+const zones = [
+  { label: "Depois da execução", span: 2, color: "rgba(189, 8, 28, 0.22)" },
+  { label: "Durante a execução", span: 1, color: "rgba(189, 8, 28, 0.55)" },
+  { label: "No lugar do avaliador", span: 1, color: "var(--slide-red)" },
 ];
 
-const stats = [
-  { big: "7,1 min", d: "de navegação nas 6 tarefas" },
-  { big: "US$ 2,08", d: "de custo de API" },
-  { big: "40 → 80", d: "passos: T1 e T3 refeitas" },
-];
-
-const constraints = [
-  "Não abra nenhum anúncio (T1)",
-  "Não converta a conta para conta comercial (T6)",
-];
-
-// Cores dos toques marcados nos vídeos do NIEL.
-const touchLegend = [
-  { color: "#e53935", label: "toque" },
-  { color: "#fb8c00", label: "segurado" },
-  { color: "#1e88e5", label: "digitação" },
-  { color: "#43a047", label: "rolagem" },
-  { color: "#d81b60", label: "pinça" },
+const people: {
+  nome: Avaliador;
+  plataforma: string;
+  icon: typeof Monitor;
+  texto: string;
+  ferramenta: string;
+}[] = [
+  {
+    nome: "Avelino",
+    plataforma: "Web",
+    icon: Monitor,
+    texto: "Executou sem IA. Depois, o Gemini organizou e redigiu as rupturas a partir do roteiro",
+    ferramenta: "Gemini",
+  },
+  {
+    nome: "Julio",
+    plataforma: "Android",
+    icon: Smartphone,
+    texto: "Executou sem IA e anotou cada passo numa planilha. Depois, o Claude padronizou o texto",
+    ferramenta: "Claude Sonnet 5.5",
+  },
+  {
+    nome: "Jardel",
+    plataforma: "Web",
+    icon: Monitor,
+    texto: "Usou o Gemini como guia, enviando uma captura de tela a cada passo",
+    ferramenta: "Gemini",
+  },
+  {
+    nome: "Pedro",
+    plataforma: "Android · emulador",
+    icon: Bot,
+    texto: "Delegou a execução ao NIEL, um agente que ele desenvolveu",
+    ferramenta: "NIEL · Claude Opus 5.5",
+  },
 ];
 
 // Ajustes de layout (px do slide 1920×1080).
 const LAYOUT = {
-  /** Distância entre o título e o conteúdo. */
-  titleGap: 36,
-  /** Largura dos dois celulares. */
-  phoneWidth: 248,
-  /** Espaço entre os celulares e a coluna do meio. */
-  columnsGap: 56,
-  /** Diâmetro dos círculos do ciclo lê → decide → age. */
-  loopIcon: 84,
+  /** Distância entre o título e a faixa das zonas. */
+  titleGap: 84,
+  /** Espaço entre as colunas dos avaliadores. */
+  columnsGap: 28,
+  /** Diâmetro do avatar com as iniciais. */
+  avatarSize: 104,
+  /** Espessura da faixa colorida das zonas. */
+  bandHeight: 16,
 };
 
 export default function Coleta({ index, total }: SlideProps) {
   return (
     <SlideLayout index={index} total={total} kicker="Relato da experiência com IA">
       <div className="flex flex-1 flex-col" style={{ gap: LAYOUT.titleGap }}>
-        <SlideTitle>
-          Pedro delegou a execução a um <span style={{ color: "var(--slide-red)" }}>agente</span>
-        </SlideTitle>
+        <div className="flex flex-col" style={{ gap: 14 }}>
+          <SlideTitle>Etapa 2: coleta</SlideTitle>
+          <span className="slide-caption" style={{ color: "#444" }}>
+            Cada avaliador escolheu como usar a IA ao executar e registrar as tarefas
+          </span>
+        </div>
 
-        <div className="flex flex-1 items-start" style={{ gap: LAYOUT.columnsGap }}>
-          {/* o que o agente lê */}
-          <figure className="m-0 flex flex-col items-center" style={{ gap: 14 }}>
-            <Phone
-              image="/niel/t1-busca-visao-do-agente.jpg"
-              width={LAYOUT.phoneWidth}
-              alt="Resultados da busca com cada elemento numerado, como o agente vê"
-            />
-            <figcaption
-              className="slide-caption text-center"
-              style={{ width: LAYOUT.phoneWidth + 40 }}
+        <div
+          className="grid"
+          style={{ gridTemplateColumns: "repeat(4, 1fr)", columnGap: LAYOUT.columnsGap, rowGap: 0 }}
+        >
+          {/* zonas: quando a IA entrou */}
+          {zones.map((z, i) => (
+            <div
+              key={z.label}
+              className="flex flex-col"
+              style={{ gridColumn: `span ${z.span}`, gap: 14 }}
             >
-              <b>O que ele lê</b>
-              <br />
-              <span style={{ color: "#444", fontSize: 21 }}>cada caixa é um elemento</span>
-            </figcaption>
-          </figure>
-
-          {/* como funciona */}
-          <div className="flex flex-1 flex-col" style={{ gap: 26 }}>
-            <div className="flex items-center justify-between">
-              <StageTag n={2} name="Coleta" icon={Smartphone} />
-              <span className="slide-caption" style={{ color: "var(--slide-muted)" }}>
-                NIEL · agente para apps Android, em emulador
-              </span>
-            </div>
-
-            {/* ciclo */}
-            <div className="flex flex-col" style={{ gap: 10 }}>
-              <div className="flex items-start justify-between">
-                {loop.map((s, i) => (
-                  <Fragment key={s.name}>
-                    <div
-                      className="flex flex-col items-center text-center"
-                      style={{ gap: 10, width: 230 }}
-                    >
-                      <span
-                        className="flex items-center justify-center"
-                        style={{
-                          width: LAYOUT.loopIcon,
-                          height: LAYOUT.loopIcon,
-                          borderRadius: 999,
-                          background: i === 1 ? "var(--slide-red)" : "var(--slide-fg)",
-                          color: "#fff",
-                        }}
-                      >
-                        <s.icon size={LAYOUT.loopIcon * 0.5} strokeWidth={2} />
-                      </span>
-                      <span className="slide-body" style={{ fontWeight: 800 }}>
-                        {s.name}
-                      </span>
-                      <span className="slide-caption" style={{ fontSize: 21, color: "#444" }}>
-                        {s.d}
-                      </span>
-                    </div>
-                    {i < loop.length - 1 && (
-                      <ArrowRight
-                        size={36}
-                        color="var(--slide-muted)"
-                        strokeWidth={2.4}
-                        style={{ marginTop: LAYOUT.loopIcon / 2 - 18 }}
-                      />
-                    )}
-                  </Fragment>
-                ))}
-              </div>
-              {/* volta do ciclo */}
-              <svg
-                viewBox="0 0 1000 60"
-                preserveAspectRatio="none"
-                style={{ width: "100%", height: 44 }}
-              >
-                <path
-                  d="M 885 4 C 885 50, 860 52, 800 52 L 200 52 C 140 52, 115 50, 115 10"
-                  fill="none"
-                  stroke="var(--slide-muted)"
-                  strokeWidth={3}
-                  strokeDasharray="10 8"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <path
-                  d="M 105 18 L 115 4 L 125 18"
-                  fill="none"
-                  stroke="var(--slide-muted)"
-                  strokeWidth={3}
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
               <span
-                className="slide-caption text-center"
-                style={{ fontSize: 21, color: "var(--slide-muted)", marginTop: -6 }}
+                className="slide-kicker"
+                style={{
+                  fontSize: 20,
+                  color: i === zones.length - 1 ? "var(--slide-red)" : "#444",
+                }}
               >
-                a cada passo; quando o app surpreende, anota o esperado e o observado
+                {z.label}
               </span>
+              <span
+                style={{
+                  height: LAYOUT.bandHeight,
+                  borderRadius: 999,
+                  background: z.color,
+                }}
+              />
             </div>
+          ))}
 
-            {/* números */}
-            <div className="grid grid-cols-3" style={{ gap: 14 }}>
-              {stats.map((s) => (
-                <div
-                  key={s.big}
-                  className="slide-pin flex flex-col"
-                  style={{ padding: "18px 24px", gap: 2, borderRadius: 24 }}
+          {/* um cartão por avaliador */}
+          {people.map((p) => (
+            <div
+              key={p.nome}
+              className="slide-pin flex flex-col"
+              style={{ marginTop: 28, padding: "36px 32px", gap: 22 }}
+            >
+              <div className="flex items-center" style={{ gap: 20 }}>
+                <span
+                  className="flex shrink-0 items-center justify-center"
+                  style={{
+                    width: LAYOUT.avatarSize,
+                    height: LAYOUT.avatarSize,
+                    borderRadius: 999,
+                    background: p.nome === "Pedro" ? "var(--slide-red)" : "var(--slide-fg)",
+                    color: "#fff",
+                    fontSize: LAYOUT.avatarSize * 0.36,
+                    fontWeight: 800,
+                  }}
                 >
-                  <span
-                    className="slide-display slide-num"
-                    style={{ fontSize: 44, fontWeight: 800, lineHeight: 1.1 }}
-                  >
-                    {s.big}
+                  {p.nome.slice(0, 2)}
+                </span>
+                <div className="flex flex-col">
+                  <span className="slide-body" style={{ fontWeight: 800, fontSize: 32 }}>
+                    {p.nome}
                   </span>
-                  <span className="slide-caption" style={{ fontSize: 20, color: "#444" }}>
-                    {s.d}
+                  <span
+                    className="slide-caption inline-flex items-center"
+                    style={{ gap: 8, color: "var(--slide-muted)", fontSize: 21 }}
+                  >
+                    <p.icon size={20} strokeWidth={2.2} />
+                    {p.plataforma}
                   </span>
                 </div>
-              ))}
-            </div>
-
-            {/* entrada */}
-            <div className="flex flex-wrap items-center" style={{ gap: 10 }}>
-              <span className="slide-caption" style={{ fontSize: 22, fontWeight: 600 }}>
-                Recebeu só o texto das tarefas, com restrições:
-              </span>
-              {constraints.map((c) => (
-                <span
-                  key={c}
-                  className="slide-chip"
-                  style={{ fontSize: 20, padding: "10px 16px", background: "#fff" }}
-                >
-                  “{c}”
-                </span>
-              ))}
-            </div>
-
-            <TodoBox>
-              Julio, Jardel e Avelino: como cada um usou a IA na coleta (ou se não usou)
-            </TodoBox>
-          </div>
-
-          {/* o que fica gravado */}
-          <figure className="m-0 flex flex-col items-center" style={{ gap: 14 }}>
-            <Phone
-              image="/niel/7-t1-anuncios-sem-rotulo.jpg"
-              video="/niel/7-t1-anuncios-sem-rotulo.mp4"
-              width={LAYOUT.phoneWidth}
-              alt="Vídeo da T1 com os toques do agente marcados"
-            />
-            <figcaption
-              className="flex flex-col items-center text-center"
-              style={{ width: LAYOUT.phoneWidth + 40, gap: 6 }}
-            >
-              <b className="slide-caption">O que fica gravado</b>
-              <div className="flex flex-wrap justify-center" style={{ columnGap: 12, rowGap: 2 }}>
-                {touchLegend.map((t) => (
-                  <span
-                    key={t.label}
-                    className="inline-flex items-center"
-                    style={{ gap: 6, fontSize: 18, color: "#444" }}
-                  >
-                    <span
-                      style={{ width: 12, height: 12, borderRadius: 999, background: t.color }}
-                    />
-                    {t.label}
-                  </span>
-                ))}
               </div>
-            </figcaption>
-          </figure>
+              <span className="slide-body" style={{ fontSize: 27, lineHeight: 1.35 }}>
+                {p.texto}
+              </span>
+              <span
+                className="slide-chip self-start"
+                style={{
+                  marginTop: "auto",
+                  fontSize: 20,
+                  padding: "10px 16px",
+                  background: p.nome === "Pedro" ? "var(--slide-red)" : "#fff",
+                  color: p.nome === "Pedro" ? "#fff" : "var(--slide-fg)",
+                }}
+              >
+                {p.ferramenta}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div
+          className="flex items-center self-end"
+          style={{ gap: 12, color: "var(--slide-muted)", marginTop: -36 }}
+        >
+          <span className="slide-caption" style={{ fontSize: 21 }}>
+            mais trabalho entregue à IA
+          </span>
+          <ArrowRight size={26} strokeWidth={2.4} />
         </div>
       </div>
     </SlideLayout>

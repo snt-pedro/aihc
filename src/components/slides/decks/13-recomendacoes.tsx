@@ -5,7 +5,6 @@ import { SlideLayout, SlideTitle, type SlideProps } from "../SlideLayout";
 const pins: {
   icon: LucideIcon;
   title: string;
-  d: string;
   imageH: number;
   offsetY: number;
   red?: boolean;
@@ -13,21 +12,18 @@ const pins: {
   {
     icon: MessagesSquare,
     title: "Use dados reais para escolher o que avaliar",
-    d: "Comentários de usuários levaram a tarefas relevantes; a IA ajuda a resumi-los.",
     imageH: 260,
     offsetY: 40,
   },
   {
     icon: Route,
     title: "Valide o roteiro na interface real",
-    d: "Um piloto curto em cada plataforma mostraria os caminhos inexistentes antes do teste.",
     imageH: 330,
     offsetY: 0,
   },
   {
     icon: Bot,
     title: "Trate a IA como mais um avaliador",
-    d: "Amplia a cobertura, mas tem pontos cegos e varia entre execuções: exija passos, capturas ou vídeo.",
     imageH: 290,
     offsetY: 70,
     red: true,
@@ -35,14 +31,12 @@ const pins: {
   {
     icon: UsersRound,
     title: "Calibre heurística e severidade em grupo",
-    d: "A sugestão da IA deve ser o começo da discussão, não a resposta.",
     imageH: 340,
     offsetY: 20,
   },
   {
     icon: NotebookPen,
     title: "Registre prompts e decisões desde o início",
-    d: "Data, ferramenta, prompt, resposta e o que foi aceito, editado ou descartado.",
     imageH: 270,
     offsetY: 56,
   },
@@ -51,7 +45,7 @@ const pins: {
 // Ajustes de layout (px do slide 1920×1080).
 const LAYOUT = {
   /** Distância entre o título e o mural. */
-  titleGap: 40,
+  titleGap: 56,
   /** Espaço entre os Pins. */
   pinsGap: 24,
   /** Tamanho do ícone dentro da "imagem" do Pin. */
@@ -62,9 +56,7 @@ export default function Recomendacoes({ index, total }: SlideProps) {
   return (
     <SlideLayout index={index} total={total} kicker="Lições aprendidas">
       <div className="flex flex-1 flex-col" style={{ gap: LAYOUT.titleGap }}>
-        <SlideTitle>
-          Cinco <span style={{ color: "var(--slide-red)" }}>recomendações</span> para avaliar com IA
-        </SlideTitle>
+        <SlideTitle>Recomendações</SlideTitle>
 
         <div className="flex flex-1 items-start" style={{ gap: LAYOUT.pinsGap }}>
           {pins.map((p, i) => (
@@ -98,15 +90,9 @@ export default function Recomendacoes({ index, total }: SlideProps) {
               </div>
               <span
                 className="slide-body"
-                style={{ fontWeight: 800, lineHeight: 1.2, padding: "0 6px" }}
+                style={{ fontWeight: 800, fontSize: 32, lineHeight: 1.2, padding: "0 6px" }}
               >
                 {p.title}
-              </span>
-              <span
-                className="slide-caption"
-                style={{ fontSize: 22, color: "#444", padding: "0 6px" }}
-              >
-                {p.d}
               </span>
             </div>
           ))}

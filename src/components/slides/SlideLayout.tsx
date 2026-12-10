@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Check, X, type LucideIcon } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { CountdownTimer } from "./CountdownTimer";
 
 type Props = {
@@ -56,8 +56,8 @@ export function SlideLayout({ children, index, total, kicker, bare = false }: Pr
           className="absolute bottom-0 left-0 right-0 flex items-center justify-between"
           style={{ padding: "0 96px 48px 96px", color: "var(--slide-muted)" }}
         >
-          <span className="slide-footer">Até onde a IA ajuda? · Pinterest</span>
-          <span className="slide-footer">Avaliação de IHC com Apoio de IA · UFC Quixadá</span>
+          <span className="slide-footer">Avaliação de usabilidade do Pinterest com IA</span>
+          <span className="slide-footer">Avaliação da IHC · UFC Quixadá</span>
         </div>
       )}
     </div>
@@ -70,23 +70,6 @@ export function SlideTitle({ children }: { children: ReactNode }) {
     <h2 className="slide-display slide-title" style={{ fontWeight: 800 }}>
       {children}
     </h2>
-  );
-}
-
-/** Marcador para conteúdo que a equipe ainda precisa preencher. */
-export function Todo({ children }: { children: ReactNode }) {
-  return (
-    <span
-      style={{
-        background: "#fff4d6",
-        color: "var(--slide-amber)",
-        borderRadius: 8,
-        padding: "0 10px",
-        fontWeight: 600,
-      }}
-    >
-      {children}
-    </span>
   );
 }
 
@@ -124,19 +107,6 @@ export function Verdict({ ok, size = 44 }: { ok: boolean; size?: number }) {
       }}
     >
       <Icon size={size * 0.6} strokeWidth={3} />
-    </span>
-  );
-}
-
-/** Pílula com a etapa do estudo (Planejamento, Coleta, Análise). */
-export function StageTag({ n, name, icon: Icon }: { n: number; name: string; icon: LucideIcon }) {
-  return (
-    <span
-      className="slide-chip slide-chip-red inline-flex items-center self-start"
-      style={{ gap: 12, fontSize: 22, padding: "12px 22px" }}
-    >
-      <Icon size={24} strokeWidth={2.4} />
-      Etapa {n} · {name}
     </span>
   );
 }

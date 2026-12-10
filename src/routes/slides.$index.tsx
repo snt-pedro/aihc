@@ -20,7 +20,7 @@ export const Route = createFileRoute("/slides/$index")({
     const s = slides[i - 1];
     return {
       meta: [
-        { title: `${i}/${slides.length} — ${s.title} · Até onde a IA ajuda?` },
+        { title: `${i}/${slides.length} — ${s.title} · Avaliação do Pinterest com IA` },
         {
           name: "description",
           content:
@@ -108,7 +108,7 @@ function SlidePage() {
   if (isPrint) {
     const filename = new URLSearchParams(window.location.search).get("filename");
     document.title =
-      filename?.replace(/\.pdf$/i, "") || "Até onde a IA ajuda - Impressão";
+      filename?.replace(/\.pdf$/i, "") || "Avaliação do Pinterest com IA - Impressão";
     return (
       <div className="print-deck">
         {slides.map(({ Component }, index) => (
